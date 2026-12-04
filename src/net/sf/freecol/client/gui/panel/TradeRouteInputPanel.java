@@ -33,6 +33,8 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.MouseListener;
 import java.io.IOException;
+import java.text.Collator;
+import java.util.Comparator;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
@@ -58,6 +60,7 @@ import javax.swing.event.ListSelectionListener;
 import javax.swing.plaf.PanelUI;
 
 import net.miginfocom.swing.MigLayout;
+import net.sf.freecol.FreeCol;
 import net.sf.freecol.client.FreeColClient;
 import net.sf.freecol.client.gui.ImageLibrary;
 import net.sf.freecol.client.gui.label.GoodsTypeLabel;
@@ -518,7 +521,12 @@ public final class TradeRouteInputPanel extends FreeColPanel
         if (player.getEurope() != null) {
             this.destinationSelector.addItem(player.getEurope().getId());
         }
-        for (Colony colony : player.getColonyList()) {
+        List<Colony> colonies = new ArrayList<>(player.getColonyList());
+
+        Collator collator = Collator.getInstance(FreeCol.getLocale());
+        colonies.sort(Comparator.comparing(Colony::getName, collator));
+
+        for (Colony colony : colonies) {
             this.destinationSelector.addItem(colony.getId());
         }
 
